@@ -6,6 +6,7 @@ BS=open(S+'bs2.js').read()
 FHTML=open(S+'found.html').read()
 _f=FHTML.rstrip();assert _f.endswith('</div>');FHTML=_f[:-6]+open(S+'found2.html').read()+'  </div>\n'
 FJS2=open(S+'found2.js').read()
+FJS3=open(S+'found3.js').read()
 FJS=open(S+'found.js').read()
 FUN=open(S+'funino.js').read()
 HAR=open(S+'harbour.js').read()
@@ -383,8 +384,10 @@ j=one(j,'initSession();initExam();initSpace();','initSession();initExam();initSp
 x=x.replace('<small>22 animated drills</small>','<small>23 animated drills</small>')
 h=h.replace('22 animated drills','23 animated drills')
 x=x.replace('<b>Fix a problem</b><span>What you saw in the game, why it happens, and what fixes it.</span>','<b>Fix a problem</b><span>Describe what you saw and Claude invents a drill, or pick a known problem.</span>')
+
+h=one(h,'<div class="xladder" id="xladder" role="tablist" aria-label="Exam levels"></div>','<div class="xladder" id="xladder" role="tablist" aria-label="Exam levels"></div>\n  <p class="note">Also in the Exam room: <a href="#mexam"><b>Method exam: our 7 foundations</b></a>. 14 questions and 2 written tasks, open to everyone, no level needed.</p>')
 fonts=cr_head_links  # title + meta + CR fonts
-doc=fonts+c+'\n'+appbar+x+'\n'+h+'\n'+s+'\n<script>\n'+j+'</script>\n<script>\n'+BS+'</script>\n<script>\n'+FJS+'</script>\n<script>\n'+FJS2+'</script>\n'
+doc=fonts+c+'\n'+appbar+x+'\n'+h+'\n'+s+'\n<script>\n'+j+'</script>\n<script>\n'+BS+'</script>\n<script>\n'+FJS+'</script>\n<script>\n'+FJS2+'</script>\n<script>\n'+FJS3+'</script>\n'
 doc=doc.replace("<title>The Coach's Road</title>","<title>The Coach's Road</title>")
 open('/home/user/Clausde/coachs-road/index.html','w').write(doc)
 print(len(doc))
