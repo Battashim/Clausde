@@ -6,6 +6,9 @@ BS=open(S+'bs2.js').read()
 FHTML=open(S+'found.html').read()
 FJS=open(S+'found.js').read()
 FUN=open(S+'funino.js').read()
+HAR=open(S+'harbour.js').read()
+INVJS=open(S+'inventor.js').read()
+INVH=open(S+'inv.html').read()
 
 def one(h,a,b,cnt=1):
     assert h.count(a)==cnt,(a[:70],h.count(a)); return h.replace(a,b)
@@ -195,6 +198,23 @@ a{color:var(--red)}
 table.ft{min-width:620px}.ft input{width:44px;font:inherit;padding:4px;border:1px solid var(--rule);border-radius:6px;background:var(--panel);color:var(--ink);text-align:center}
 .ft td,.ft th{padding:6px 6px!important;text-align:center!important}
 @media (max-width:760px){.cl-grid,.fn-grid,.sc-grid{grid-template-columns:minmax(0,1fr)}.cl-row{grid-template-columns:minmax(0,1fr)}}
+
+/* Drill inventor */
+.inv{gap:12px;border:2px solid var(--gold)}
+.inv-form{grid-template-columns:repeat(4,minmax(0,1fr))}
+.inv-form .inv-wide{grid-column:1/-1}
+.inv-form textarea{font:inherit;padding:10px 12px;border-radius:8px;border:1px solid var(--rule);background:var(--panel);color:var(--ink);resize:vertical;width:100%}
+.inv-out{display:flex;flex-direction:column;gap:12px}
+.inv-out:empty{display:none}
+.inv-out .pc-board{max-width:780px}
+.inv-head{display:flex;flex-direction:column;gap:6px}
+.inv-head h3{font-size:1.6rem}
+.inv-story{color:var(--muted);font-style:italic}
+.inv-mine{display:flex;flex-direction:column;gap:8px}
+.inv-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:8px;align-items:center;background:var(--paper);border-radius:10px;padding:8px 10px}
+.inv-row b{display:block}.inv-row small{color:var(--muted);display:block}
+.inv-row select{font:inherit;font-size:.85rem;padding:6px;border-radius:8px;border:1px solid var(--rule);background:var(--panel);color:var(--ink)}
+@media (max-width:760px){.inv-form{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.inv-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 /* Body shape in the 4 moments */
 .bshape{margin-top:44px;display:grid;gap:14px}
 .bs-tabs{display:flex;gap:6px;flex-wrap:wrap}
@@ -328,6 +348,17 @@ h=h.replace('21 animated drills','22 animated drills')
 
 h=one(h,'<p>Skills are built from the bottom up. Tap a level to see how Pitchcraft trains it.</p>','<p><span class="lbl res">School\'s own model</span> The six-level pyramid is Coerver Coaching\'s player development model. <span class="lbl our">Our design</span> The drills linked to each level are ours. Tap a level.</p>')
 h=one(h,'<p>Technique always serves a decision. Players learn to perceive, decide and then execute, in situations that look like the real game.</p>','<p><span class="lbl res">School\'s idea</span> Ekkono teaches football intelligence through real game situations, with the coach guiding by questions. <span class="lbl gen">Football principle</span> Perceive → decide → execute and the types of superiority below are shared by many modern schools, not only Ekkono.</p>')
+
+# ---- Drill inventor + bunching problem ----
+h=one(h,'<p class="lede">Choose what you saw in your last game. You get the most likely cause, what to coach, and the drills that solve it.</p>\n  </div>','<p class="lede">Describe what you saw in your last game and let Claude invent a drill, or choose a known problem below for the cause, what to coach and the drills that solve it.</p>\n  </div>\n'+INVH)
+j=one(j,FUN,FUN+HAR)
+j=one(j,'funino:{type:"station",base:6}};','funino:{type:"station",base:6},harbour:{type:"area",base:8}};')
+j=one(j,' {id:"talk",name:"Quiet team"',' {id:"swarm",name:"Everyone chases the ball in one group",cause:"Young players all want the ball, and nothing in the game gives them a reason to stay wide. Shouting \'spread out\' doesn\'t change that.",coach:["Give width a reward in the scoring","Use lanes or wide gates, then remove them","Ask: \'Where was the space?\' instead of \'Spread out!\'","Fewer players per team: 3v3 or 4v4"],bonus:"A goal after the ball has been in a wide zone counts double"},\n {id:"talk",name:"Quiet team"')
+j=one(j,'/* ---------------- ROUTER ---------------- */',INVJS+'/* ---------------- ROUTER ---------------- */')
+j=one(j,'initSession();initExam();initSpace();','initSession();initExam();initSpace();initInventor();')
+x=x.replace('<small>22 animated drills</small>','<small>23 animated drills</small>')
+h=h.replace('22 animated drills','23 animated drills')
+x=x.replace('<b>Fix a problem</b><span>What you saw in the game, why it happens, and what fixes it.</span>','<b>Fix a problem</b><span>Describe what you saw and Claude invents a drill, or pick a known problem.</span>')
 fonts=cr_head_links  # title + meta + CR fonts
 doc=fonts+c+'\n'+appbar+x+'\n'+h+'\n'+s+'\n<script>\n'+j+'</script>\n<script>\n'+BS+'</script>\n<script>\n'+FJS+'</script>\n'
 doc=doc.replace("<title>The Coach's Road</title>","<title>The Coach's Road</title>")

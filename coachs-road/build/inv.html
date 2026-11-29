@@ -1,0 +1,16 @@
+  <div class="card inv" id="inventor">
+    <div class="fnd-head"><span class="fnd-n">✦</span><div><h4>Drill inventor · powered by Claude</h4><h3>Describe your problem. Get a new drill.</h3></div></div>
+    <p>Write what you saw in your last game, in English or Arabic. Claude invents an original drill built on our foundations (constraints, Funino, scanning, positional play, transitions), animates it on the pitch, and tells you how to measure if it worked. <span class="lbl our">Our design</span> Every invented drill is new and untested: try it, then mark the result.</p>
+    <form class="form inv-form" onsubmit="return false">
+      <label for="invProb" class="inv-wide">What's the problem?<textarea id="invProb" rows="3" dir="auto" placeholder="e.g. My U10 team all run after the ball in one group. Nobody stays wide."></textarea></label>
+      <label for="invAge">Age group<select id="invAge"><option>U6 – U8</option><option selected>U9 – U12</option><option>U13 – U16</option><option>U17 – Adult</option></select></label>
+      <label for="invN">Players available<select id="invN"><option>4–6</option><option selected>8–10</option><option>12–16</option><option>18+</option></select></label>
+      <label for="invPos">Position focus<select id="invPos"><option>Whole team</option><option>Defenders</option><option>Midfielders</option><option>Attackers</option><option>Goalkeepers</option></select></label>
+      <label for="invLang">Drill language<select id="invLang"><option value="en">English</option><option value="ar">العربية</option></select></label>
+    </form>
+    <div class="row"><button class="btn primary" type="button" id="invGo">Invent a drill</button><button class="btn" type="button" id="invSave" hidden>Save to My drills</button><span id="invStatus" class="wc" aria-live="polite"></span></div>
+    <div id="invOut" class="inv-out"></div>
+    <h4 style="margin-top:8px">My drills · saved to your account</h4>
+    <div id="invMine" class="inv-mine"></div>
+  </div>
+  <div class="sec-head"><span class="eyebrow">Or pick a known problem</span></div>
