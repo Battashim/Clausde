@@ -2,7 +2,7 @@
 <title>The Coach's Road</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
 <style>
 /* Layout: a coach's notebook. Text column beside a live tactics board, one "level" per band, a road map pinned on top. */
 :root{
@@ -576,6 +576,40 @@ table.ft{min-width:620px}.ft input{width:44px;font:inherit;padding:4px;border:1p
 .rae-bar i{display:block;height:12px;background:var(--rule);border-radius:6px;overflow:hidden}.rae-bar i b{display:block;height:100%;background:var(--red)}
 .rae-bar em{font-style:normal;font-family:var(--mono);font-size:11px;color:var(--muted)}
 @media (max-width:760px){.sup-grid{grid-template-columns:minmax(0,1fr)}.rae-months{grid-template-columns:repeat(6,minmax(0,1fr))}}
+
+/* Field kit (Arabic) */
+.kit{font-family:"IBM Plex Sans Arabic",var(--body);font-size:17px}
+.kit h2,.kit h3,.kit h4,.kit b{font-family:"IBM Plex Sans Arabic",var(--display)}
+.kit .eyebrow,.kit .wc{font-family:"IBM Plex Sans Arabic",var(--mono);letter-spacing:0}
+[lang="ar"]{font-family:"IBM Plex Sans Arabic",var(--body)}
+.kit-stamp{border:2px solid var(--red)}
+.kit-rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.kit-rules div{background:var(--paper);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:4px}
+.kit-rules b{color:var(--red)}
+.kit-say{background:var(--gold-soft);border-radius:10px;padding:10px 12px}
+.kit-form{grid-template-columns:repeat(3,minmax(0,1fr))}
+.kit-form input,.kit-form select{font:inherit;padding:10px 12px;border-radius:8px;border:1px solid var(--rule);background:var(--panel);color:var(--ink);width:100%}
+.kit-plan{display:flex;flex-direction:column;gap:14px}
+.kit-sum{display:grid;gap:8px;background:var(--paper);border-radius:12px;padding:12px}
+.kit-bank{display:flex;flex-direction:column;gap:14px}
+.kit-card{background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.kit-card h3{font-size:1.35rem;margin-top:6px}
+.kit-goal{color:var(--muted)}
+.kit-top>div{display:flex;gap:6px;flex-wrap:wrap}
+.kit-tag,.kit-int,.kit-min{font-size:.8rem;font-weight:700;border-radius:999px;padding:2px 10px}
+.kit-tag.w{background:var(--gold-soft);color:#7A5600}.kit-tag.b{background:var(--red-soft);color:var(--red)}.kit-tag.c{background:var(--surface-2);color:var(--muted)}
+:root[data-theme="dark"] .kit-tag.w{color:var(--gold)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .kit-tag.w{color:var(--gold)}}
+.kit-int{border:1px solid var(--rule)}.kit-int.i3{border-color:var(--red);color:var(--red)}
+.kit-min{background:var(--ink);color:var(--paper)}
+.kit-body{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:14px;align-items:start}
+.kit-svg{width:100%;height:auto;border-radius:10px;display:block}
+.kit-size{font-weight:700;margin-top:8px}
+.kit-steps{margin:8px 0;padding-inline-start:1.3em;display:flex;flex-direction:column;gap:6px}
+.kit-steps b{display:block}
+.kit-row{border-radius:8px;padding:6px 10px;background:var(--paper);margin-top:6px}
+.kit-row.ok{background:var(--green-soft)}.kit-row.ask{background:var(--gold-soft)}
+@media (max-width:760px){.kit-body,.kit-form{grid-template-columns:minmax(0,1fr)}}
 /* Body shape in the 4 moments */
 .bshape{margin-top:44px;display:grid;gap:14px}
 .bs-tabs{display:flex;gap:6px;flex-wrap:wrap}
@@ -609,6 +643,7 @@ table.ft{min-width:620px}.ft input{width:44px;font:inherit;padding:4px;border:1p
     <a class="brand" href="#course">The Coach's <span>Road</span></a>
     <nav aria-label="Sections">
       <a href="#course">Course</a>
+      <a href="#kit" lang="ar">حقيبة الملعب</a>
       <a href="#license">License path</a>
       <a href="#exam">Exam room</a>
       <a href="#method">The method</a>
@@ -633,6 +668,7 @@ table.ft{min-width:620px}.ft input{width:44px;font:inherit;padding:4px;border:1p
       <div class="mission"><span class="tag">MISSION 3</span><h3>Create your own playful coaching style</h3><p>Turn everything you learn into your own method: fun games with stories, your values, your way of teaching. Level 8 is where you build it.</p></div>
     </div>
     <div class="tools">
+      <a href="#kit" lang="ar" dir="rtl"><small>جاهز قبل الحصة</small><b>حقيبة الملعب</b><span>إحماءات وأنشطة خفيفة بخطة جاهزة حسب اليوم وعدد اللاعبين والوقت.</span></a>
       <a href="#license"><small>US Soccer D → Pro</small><b>License path</b><span>What each course assesses and how to pass it.</span></a>
       <a href="#exam"><small>Your assessor</small><b>Exam room</b><span>Get tested level by level. Pass at 100% to unlock the next one.</span></a>
       <a href="#drills"><small>23 animated drills</small><b>Drill library</b><span>For defenders, midfielders, attackers and keepers.</span></a>
@@ -1504,6 +1540,60 @@ table.ft{min-width:620px}.ft input{width:44px;font:inherit;padding:4px;border:1p
   <div class="timeline" id="timeline"></div>
 </section>
 
+
+<!-- FIELD KIT (Arabic) -->
+<section class="view kit" id="v-kit" hidden dir="rtl" lang="ar">
+  <div class="sec-head">
+    <span class="eyebrow">جاهز قبل الحصة · افتحه في الملعب</span>
+    <h2>حقيبة الملعب</h2>
+    <p class="lede">مخزونك الجاهز من الإحماءات والأنشطة الخفيفة. اختر اليوم وعدد اللاعبين والوقت، وخذ خطة كاملة بالمقاسات بخطواتك، والكلام الذي تقوله حرفياً. لن تقف في الملعب بدون فكرة مرة أخرى.</p>
+  </div>
+
+  <div class="card kit-stamp">
+    <h4>بصمتك كمدرب · 3 قواعد في كل نشاط</h4>
+    <div class="kit-rules">
+      <div><b>١ · نقاط</b><span>كل نشاط فيه فوز ونقاط. المراهق المشغول بالفوز لا يضحك ولا يتشتت.</span></div>
+      <div><b>٢ · عيون مفتوحة</b><span>في كل نشاط إشارة يلتفت لها اللاعب: أصابع، لون، يد. هذا يعالج ما رأيته في المباراة.</span></div>
+      <div><b>٣ · سؤال لا أمر</b><span>بدل "شوف وراك!" اسأل: "وش شفت قبل ما توصلك الكرة؟"</span></div>
+    </div>
+    <p class="kit-say">جملتك في بداية كل نشاط: <b>"اليوم نلعب بعيون مفتوحة!"</b></p>
+  </div>
+
+  <div class="card">
+    <h4>المخطِّط السريع</h4>
+    <h3>خطتي لهذه الحصة</h3>
+    <form class="form kit-form" onsubmit="return false">
+      <label for="kDay">اليوم<select id="kDay">
+        <option value="sun">الأحد · بعد المباراة بيومين (خفيف)</option>
+        <option value="mon">الإثنين · 4 أيام قبل المباراة</option>
+        <option value="tue">الثلاثاء · 3 أيام قبل المباراة</option>
+        <option value="wed">الأربعاء · يومان قبل المباراة</option>
+        <option value="thu">الخميس · قبل المباراة بيوم (خفيف وقصير)</option>
+      </select></label>
+      <label for="kN">عدد اللاعبين الحاضرين<input id="kN" type="number" min="4" max="30" value="14"></label>
+      <label for="kMin">الوقت المعطى لي<select id="kMin"><option value="10">10 دقائق</option><option value="15" selected>15 دقيقة</option><option value="20">20 دقيقة</option><option value="30">30 دقيقة</option></select></label>
+    </form>
+    <div class="row"><button class="btn primary" type="button" id="kGo">أعطني خطة</button><button class="btn" type="button" id="kAlt">خطة أخرى</button><span class="wc" id="kStep"></span></div>
+    <div id="kPlan" class="kit-plan" aria-live="polite"></div>
+  </div>
+
+  <div class="card">
+    <h4>أزرار الطوارئ · إذا توقف عقلك</h4>
+    <p>لا تخترع نشاطاً جديداً. خذ النشاط الشغّال وغيّر شيئاً واحداً، وأنت تشرح التغيير يكون عندك وقت تفكر.</p>
+    <div class="kit-rules">
+      <div><b>المساحة</b><span>"صغّروا المربع!" · "كبّروه!"</span></div>
+      <div><b>القانون</b><span>"لمسة وحدة!" · "القدم الضعيفة فقط!"</span></div>
+      <div><b>الاتجاه والسرعة</b><span>"نفس الحركة للخلف!" · "أسرع!"</span></div>
+      <div><b>اللاعبون</b><span>"مدافع ثالث يدخل!" · "مع زميل، مين يوصل أول؟"</span></div>
+    </div>
+    <p class="kit-say">جمل تكسب وقتاً: "اشربوا مويه 30 ثانية!" · "مين الفايز؟ كم نقطة؟" · "الجولة الجاية: لمسة وحدة!"</p>
+  </div>
+
+  <div class="sec-head"><span class="eyebrow">المخزون الكامل</span><h2 style="font-size:clamp(24px,4vw,32px)">الإحماءات والأنشطة</h2></div>
+  <div class="fgroup" id="kFilter"></div>
+  <div class="kit-bank" id="kBank"></div>
+  <p class="note"><span class="lbl our">من تصميمنا</span> الأنشطة أصلية، مبنية على أسس المنهج: نموذج RAMP للإحماء، والتعلّم بالقيود، والمسح البصري، وفونينو. جرّبها وعدّلها حتى تصير لك.</p>
+</section>
 </div>
 <script>
 (function(){
@@ -3432,7 +3522,7 @@ async function initInventor(){
   invLoadMine();
 }
 /* ---------------- ROUTER ---------------- */
-const VIEWS=["course","license","exam","method","drills","fix","session","space"];
+const VIEWS=["course","kit","license","exam","method","drills","fix","session","space"];
 let curView="course";
 function route(){
   let h=location.hash.slice(1)||"course", view=h, arg=null;
@@ -4118,5 +4208,199 @@ function show(t,r){
    ${r.fixes.length?`<div><h4>Fix it for the next attempt</h4><ul>${r.fixes.map(x=>`<li dir="auto">${esc(x)}</li>`).join('')}</ul></div>`:''}`;
 }
 render();
+})();
+</script>
+<script>
+/* ---------- Field kit (Arabic): warm-up & light-activity bank + quick planner ---------- */
+(function(){
+const $=id=>document.getElementById(id);
+if(!$('kBank')) return;
+const NS='http://www.w3.org/2000/svg';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const stepLen=()=>{try{const v=JSON.parse(localStorage.getItem('stepLen'));return v>0.3&&v<1.5?v:0.8}catch(e){return 0.8}};
+const st=m=>Math.max(1,Math.round(m/stepLen()));
+const INT=['','خفيف','متوسط','عالٍ'];
+const DAYMAX={sun:2,mon:3,tue:3,wed:2,thu:1};
+const DAYN={sun:'الأحد',mon:'الإثنين',tue:'الثلاثاء',wed:'الأربعاء',thu:'الخميس'};
+
+/* d = diagram: w,h; k = cones [x,y,colour]; p = players [x,y,team r|w|c]; a = arrows [x1,y1,x2,y2,'p'|'r']; b = balls [x,y]; g = gates [x1,y1,x2,y2,colour] */
+const BANK=[
+ {id:'w1',t:'w',name:'الإحماء الأساسي (خطوط الأقماع)',goal:'رفع حرارة الجسم وتجهيز العضلات بترتيب ثابت تحفظه',int:1,min:[8,12],days:['sun','mon','tue','wed'],
+  size:{mode:'lines',len:15},
+  setup:'خطان من الأقماع بينهما 15 متراً. اللاعبون في صفوف من 3–4 خلف الخط الأول. يؤدون الحركة ذهاباً ويرجعون جرياً خفيفاً.',
+  steps:[['حرارة (3 د)','"جري خفيف ذهاب ورجوع!" ثم "ركب فوق!" ثم "كعب ورا!" ثم "جانبي، وفي النص بدّل!"'],['حركة (4 د)','"افتح البوابة!" ثم "سكّر البوابة!" ثم "طعنة ولف!" ثم "كاريوكا!" ثم "جري ورا، شوف وراك!"'],['سرعة (3 د)','"سكيب، ركبة فوق!" ثم "نص سرعة… أسرع… شبه كامل!"'],['ردة فعل (2 د)','أنت خلفهم ترفع أصابعك: "التفتوا وقولوا الرقم!"']],
+  score:'آخر جزء سباق: أول صف يوصل الخط يفوز.',q:'"وش الرقم اللي رفعته؟ متى شفته؟"',
+  sos:['نفس الحركة للخلف','نفس الحركة أسرع','انطلاق على صفّارتي فقط'],measure:'كم لاعباً قال الرقم الصحيح في آخر جولة؟',
+  d:{w:24,h:16,k:[[3,3,'y'],[3,7,'y'],[3,11,'y'],[18,3,'y'],[18,7,'y'],[18,11,'y']],p:[[1.5,3,'r'],[1.5,7,'r'],[1.5,11,'r'],[22,7,'c']],a:[[4,3,17,3,'r'],[4,7,17,7,'r'],[4,11,17,11,'r']]}},
+ {id:'w2',t:'w',name:'إحماء ردّة الفعل والالتفات',goal:'تنشيط مع عادة الالتفات قبل الاستلام',int:2,min:[8,10],days:['sun','mon','tue','wed'],
+  size:{mode:'area',per:12,ratio:1,minSide:15},
+  setup:'مربع، في زواياه أقماع بأربعة ألوان. الجميع داخل المربع يجري جرياً خفيفاً.',
+  steps:[['جري حر (2 د)','"جري خفيف في المربع، ولا أحد يصطدم بأحد!"'],['الأرقام (2 د)','ترفع أصابعك من خارج المربع: "قولوا الرقم بصوت عالي!"'],['الألوان (3 د)','"أحمر!" فيسبرنتون للقمع الأحمر ويلمسونه ويرجعون.'],['خلف الظهر (2 د)','تنتقل خلفهم: "التفتوا فوق الكتف وقولوا الرقم!"']],
+  score:'آخر من يلمس القمع يسوي 5 قفزات. أول من يلمسه يختار اللون القادم.',q:'"وين كنت تشوف قبل ما أنادي اللون؟"',
+  sos:['لونان معاً: "أحمر ثم أزرق!"','الألوان بالعكس: "أحمر" يعني أبعد قمع عن الأحمر','نفس اللعبة بالأزواج ماسكين يد بعض'],measure:'كم لاعباً وصل أخيراً؟ نفس اللاعب دائماً؟',
+  d:{w:16,h:16,k:[[1,1,'r'],[15,1,'b'],[1,15,'y'],[15,15,'w']],p:[[5,6,'r'],[10,5,'r'],[8,10,'r'],[4,11,'r'],[12,11,'r'],[17,8,'c']],a:[[10,5,14.3,1.7,'r'],[5,6,1.7,1.7,'r']]}},
+ {id:'w3',t:'w',name:'إحماء المطاردة بالأزواج',goal:'إحماء ممتع بالمنافسة: سرعة، وتغيير اتجاه، ورأس مرفوع',int:2,min:[8,10],days:['sun','mon','tue','wed'],
+  size:{mode:'area',per:14,ratio:1,minSide:15},
+  setup:'مربع. كل لاعب يضع "ذيلاً" (صدرية) في خلف الشورت.',
+  steps:[['الظل (3 د)','بالأزواج: "واحد يتحرك، والثاني ظله، يقلّد كل حركة!"، ثم بدّلوا.'],['الذيل (4 د)','"الكل يحاول يسحب أكبر عدد من الذيول، ويحمي ذيله!"'],['التسارع (2 د)','"من وضع الجلوس، على صفّارتي، سبرنت للخط!"']],
+  score:'كل ذيل تسحبه = نقطة. الفائز يعلن عدد ذيوله.',q:'"كيف حميت ذيلك؟ وين كنت تشوف؟"',
+  sos:['مربع أصغر','مطاردة بالقفز على رجل واحدة (10 ثوانٍ فقط)','فريقان: كل فريق يحمي ذيوله'],measure:'هل يتحرك الجميع، أو يقف أحد في الزاوية؟',
+  d:{w:16,h:16,k:[[0,0,'o'],[16,0,'o'],[0,16,'o'],[16,16,'o']],p:[[5,5,'r'],[7,6,'w'],[11,9,'r'],[9,11,'w'],[4,12,'r'],[13,4,'w']],a:[[7,6,5.6,5.4,'r'],[9,11,10.6,9.6,'r']]}},
+ {id:'w4',t:'w',name:'تنشيط قبل المباراة (الخميس)',goal:'تنشيط قصير وحاد بدون تعب، قبل المباراة بيوم',int:1,min:[6,8],days:['thu','sun','wed'],
+  size:{mode:'lines',len:12},
+  setup:'خطان من الأقماع بينهما 12 متراً. الحجم قليل، والسرعة في النهاية فقط.',
+  steps:[['حرارة (2 د)','"جري خفيف، ثم ركب فوق، ثم جانبي!"'],['حركة (2 د)','"افتح البوابة!" ثم "سكّر البوابة!" ثم "طعنة ولف!"'],['حِدّة (2 د)','3 انطلاقات قصيرة فقط: 10 أمتار بسرعة كاملة، والرجوع مشياً.'],['ردة فعل (1 د)','"على صفّارتي: لف وانطلق!"']],
+  score:'لا منافسة متعبة. فقط "مين أسرع ردة فعل؟"',q:'"جاهزين للجمعة؟ وش أهم شي بتسويه أول ما نخسر الكرة؟"',
+  sos:['ردة فعل على لون بدل الصفارة','انطلاقة من الجلوس','انطلاقة للخلف ثم لف'],measure:'هل خلص الإحماء في الوقت بالضبط؟',
+  d:{w:20,h:14,k:[[3,3,'y'],[3,7,'y'],[3,11,'y'],[15,3,'y'],[15,7,'y'],[15,11,'y']],p:[[1.5,3,'r'],[1.5,7,'r'],[1.5,11,'r'],[18,7,'c']],a:[[4,7,14,7,'r']]}},
+ {id:'b1',t:'b',name:'مربع الألوان',goal:'الالتفات قبل الاستلام + تمرير دقيق',int:1,min:[8,12],days:['sun','mon','tue','wed','thu'],
+  size:{mode:'group',n:5,w:10,h:10,left:'كوّنوا مربعاً إضافياً بعددهم (4 لاعبين يكفون).'},
+  setup:'مربع، في كل زاوية قمع بلون مختلف ولاعب. اللاعب الخامس في زاوية مع زميل. كرة واحدة لكل مربع.',
+  steps:[['الأساس (3 د)','"مرّر للزاوية التالية واجرِ خلف كرتك!"'],['الألوان (4 د)','وأنت خارج المربع تنادي لوناً أثناء التمريرة: "المستلم يمرّر للون اللي سمعه!"'],['الالتفات (3 د)','ترفع بطاقة ملوّنة خلف المستلم: "التفت، شوف اللون، ومرّر له!"']],
+  score:'كل تمريرة صحيحة للون = نقطة للمربع. أي مربع يجمع أكثر في دقيقة؟',q:'"متى شفت اللون: قبل ما توصلك الكرة أو بعد؟"',
+  sos:['لمسة واحدة','القدم الضعيفة فقط','مربع أكبر وتمريرات أقوى'],measure:'كم مرة التفت المستلم قبل وصول الكرة؟ (عدّ لاعباً واحداً 10 مرات)',
+  d:{w:12,h:12,k:[[1,1,'r'],[11,1,'b'],[1,11,'y'],[11,11,'w']],p:[[1,1,'r'],[11,1,'r'],[1,11,'r'],[11,11,'r'],[2,10,'r'],[13,6,'c']],b:[[2,1.8]],a:[[2,1,10,1,'p'],[11,2,11,10,'p']]}},
+ {id:'b2',t:'b',name:'رندو البطاقات 5 ضد 2',goal:'الاستحواذ تحت ضغط + الالتفات + الجسم المفتوح',int:2,min:[8,15],days:['sun','mon','tue','wed','thu'],
+  size:{mode:'group',n:7,w:12,h:12,extra:'الزائدون يدخلون مكان المدافعين كل دقيقة.'},
+  setup:'5 لاعبين على أطراف المربع، و2 مدافعان في الوسط. لمستان. أنت خارج المربع معك بطاقات أو أقماع ملوّنة.',
+  steps:[['الأساس (3 د)','"خمسة برا، اثنين وسط، لمستين!"'],['البطاقات (4 د)','ترفع لوناً: "اللي يستلم يقول اللون قبل ما يلمس الكرة!"'],['التحدي (3 د)','"التمريرة بين المدافعين بنقطتين!"']],
+  score:'8 تمريرات = نقطة. التمريرة بين المدافعين = نقطتان. اللون الصحيح = نقطة إضافية. المدافع اللي يقطع الكرة يطلع للأطراف.',q:'"وش شفت قبل ما توصلك الكرة؟ وين كان المدافع؟"',
+  sos:['لمسة واحدة','مربع أصغر','مدافع ثالث يدخل من الخلف'],measure:'عدد التمريرات بين المدافعين في 3 دقائق، اليوم وبعد أسبوعين.',
+  d:{w:14,h:14,k:[[1,1,'o'],[13,1,'o'],[1,13,'o'],[13,13,'o']],p:[[7,1.5,'r'],[12.5,6,'r'],[11,12.5,'r'],[3,12.5,'r'],[1.5,6,'r'],[6.5,6.5,'w'],[8,9,'w'],[15,3,'c']],b:[[7.8,2.2]],a:[[7,1.5,12.5,6,'p'],[12.5,6,3,12.5,'p']]}},
+ {id:'b3',t:'b',name:'المراوغة بالأرقام والبوابات',goal:'المراوغة مع رأس مرفوع: علاج "المراوغة بلا هدف"',int:1,min:[8,12],days:['sun','mon','tue','wed','thu'],
+  size:{mode:'area',per:25,ratio:1,minSide:15,extra:'ضع 4–6 بوابات بعرض 2 م داخل المربع.'},
+  setup:'مربع، كل لاعب معه كرة. داخل المربع 4–6 بوابات صغيرة من الأقماع بألوان مختلفة.',
+  steps:[['الأساس (2 د)','"كل واحد كرة، راوغ في المربع، الراس فوق!"'],['الأرقام (3 د)','ترفع أصابعك: "قولوا الرقم وأنتم تراوغون!"'],['البوابات (3 د)','"بوابة حمراء!" فيراوغون عبر أقرب بوابة حمراء فارغة.'],['التحدي (2 د)','"عدّوا كم بوابة تعبرون في 30 ثانية!"']],
+  score:'كل بوابة = نقطة. البوابة اللي فيها لاعب ثاني ممنوعة، دوّر غيرها.',q:'"كيف عرفت أي بوابة فاضية؟"',
+  sos:['القدم الضعيفة فقط','لمسة باطن ثم خارج القدم','مدافع واحد يحاول يخطف الكرات'],measure:'كم لاعباً يقول الرقم الصحيح وهو يراوغ؟',
+  d:{w:16,h:16,g:[[4,4,6,4,'r'],[10,4,12,4,'b'],[4,12,6,12,'y'],[10,12,12,12,'r']],p:[[3,8,'r'],[8,6,'r'],[13,8,'r'],[8,11,'r'],[17,8,'c']],b:[[3.8,8.7],[8.8,6.7],[13.8,8.7],[8.8,11.7]],a:[[8,6,10.8,4.3,'r']]}},
+ {id:'b4',t:'b',name:'الأعمدة بالإشارة',goal:'تقنية المراوغة + قرار في النهاية (التصميم الموازي لتمرين المدرب)',int:1,min:[8,10],days:['sun','mon','tue','wed','thu'],
+  size:{mode:'stations',n:4,len:12,extra:'محطتان أو ثلاث حتى لا يطول الطابور: لا يزيد عن 3 لاعبين في كل طابور.'},
+  setup:'5 أعمدة أو أقماع في خط، المسافة بينها 1.5 متر. بعد آخر عمود بوابتان: يمين ويسار. أنت تقف بعد البوابتين.',
+  steps:[['الأساس (3 د)','"راوغ بين الأعمدة، بالقدمين، الكرة قريبة!"'],['الإشارة (4 د)','عند آخر عمود ترفع يدك: "اطلع من البوابة اللي شفت يدي ناحيتها!"'],['السباق (3 د)','لاعبان في محطتين متجاورتين معاً: "مين يطلع من البوابة الصحيحة أول؟"']],
+  score:'البوابة الصحيحة = نقطة. الخطأ = صفر حتى لو كان أسرع.',q:'"متى رفعت عينك عن الكرة لتشوف يدي؟"',
+  sos:['ترفع يدك متأخراً (القرار أسرع)','القدم الضعيفة فقط','مدافع خامل عند البوابات'],measure:'نسبة اختيار البوابة الصحيحة.',
+  d:{w:20,h:10,k:[[4,5,'b'],[5.5,5,'b'],[7,5,'b'],[8.5,5,'b'],[10,5,'b']],g:[[14,1.5,14,3.5,'r'],[14,6.5,14,8.5,'y']],p:[[1.5,5,'r'],[17,5,'c']],b:[[2.3,5.7]],a:[[11,5,14,2.5,'r']]}},
+ {id:'b5',t:'b',name:'لعبة البوابات بالأزواج',goal:'التمرير والحركة بعد التمرير والبحث عن المساحة',int:2,min:[8,12],days:['sun','mon','tue','wed'],
+  size:{mode:'area',per:35,ratio:1,minSide:20,extra:'عدد البوابات = نصف عدد الأزواج تقريباً، بعرض 2 م.'},
+  setup:'مربع فيه بوابات صغيرة متفرقة. اللاعبون أزواج، كرة لكل زوج.',
+  steps:[['الأساس (3 د)','"مرّروا لبعض من خلال البوابة، وكل بوابة نقطة!"'],['الحركة (3 د)','"لا تمرّر من نفس البوابة مرتين ورا بعض!"'],['البوابة الحرة (3 د)','"مرّر للبوابة اللي ما فيها أحد. اللي يزحم بوابة يخسر نقطة!"']],
+  score:'كم بوابة في 60 ثانية؟ الزوج الفائز يختار القانون الجديد.',q:'"كيف عرفت وين البوابة الفاضية قبل ما توصل؟"',
+  sos:['لمستان فقط','زوجان يصيران "حراس بوابات" يسكّرونها','القدم الضعيفة تحسب نقطتين'],measure:'متوسط البوابات في 60 ثانية لكل زوج.',
+  d:{w:18,h:18,g:[[3,4,5,4,'y'],[12,3,14,3,'b'],[8,9,10,9,'r'],[3,14,5,14,'b'],[13,13,15,13,'y']],p:[[3,6,'r'],[5,2,'r'],[11,11,'r'],[9,7,'r'],[19,9,'c']],b:[[3.8,6.6],[11.8,11.6]],a:[[3,6,5,2.4,'p'],[11,11,9.4,7.6,'p']]}},
+ {id:'b6',t:'b',name:'تحدي التنطيط بلا إقصاء',goal:'لمسات كثيرة وسيطرة، بدون أن يقف الأضعف',int:1,min:[5,8],days:['sun','thu','mon','tue','wed'],
+  size:{mode:'area',per:9,ratio:1,minSide:10},
+  setup:'كل لاعب معه كرة في مساحة حرة. كل لاعب يعرف رقمه القياسي.',
+  steps:[['الأساس (2 د)','"تنطيط بالقدمين، عدّوا!"'],['التحدي (3 د)','"اللي يطيح الكرة: 10 لمسات باطن قدم بسرعة، ثم يرجع يكمل من الصفر!"'],['المستوى التالي (2 د)','"رجل يمين، رجل يسار، فخذ… بالترتيب!"']],
+  score:'كل لاعب يحاول يكسر رقمه القياسي، وليس رقم غيره. اكتب الأرقام القياسية في دفترك.',q:'"وش الشي اللي ساعدك تطوّل؟"',
+  sos:['القدم الضعيفة فقط','كل لمسة لازم تكون أعلى من الركبة','أزواج: لمستان ثم تمريرة بالهواء للزميل'],measure:'متوسط الرقم القياسي للفريق كل أسبوعين.',
+  d:{w:12,h:12,p:[[3,3,'r'],[9,3,'r'],[3,9,'r'],[9,9,'r'],[6,6,'r']],b:[[3,2],[9,2],[3,8],[9,8],[6,5]]}},
+ {id:'b7',t:'b',name:'البوابات الثلاث 1 ضد 1',goal:'الشجاعة في المراوغة بهدف: قراءة المدافع واختيار البوابة المفتوحة',int:3,min:[10,12],days:['mon','tue'],
+  size:{mode:'group',n:3,w:20,h:15,note:'كل ملعب: مهاجم ومدافع ومرسِل، يتبادلون الأدوار.'},
+  setup:'في طرف الملعب 3 بوابات بعرض 3 م. المرسِل يمرّر للمهاجم، والمدافع ينطلق من خط البوابات.',
+  steps:[['الأساس','"المهاجم يمر من أي بوابة. المدافع يحاول يقطع ويرجّعها لخط البداية."'],['القراءة','"اقرأ المدافع: البوابة اللي يحميها أكثر بنقطتين!"'],['التبديل','بعد كل محاولة: مهاجم ثم مدافع ثم مرسِل.']],
+  score:'أي بوابة = نقطة. البوابة الأقرب للمدافع = نقطتان. المدافع اللي يقطع ويرجّعها = نقطتان.',q:'"أي بوابة تركها المدافع مفتوحة؟ كيف عرفت؟"',
+  sos:['بوابتان فقط','المدافع يبدأ أقرب','مدافع ثاني يدخل بعد 3 ثوانٍ'],measure:'عدد محاولات المراوغة لكل لاعب (هل يحاول أو يخاف؟).',
+  d:{w:20,h:15,g:[[19,1.5,19,4.5,'r'],[19,6,19,9,'y'],[19,10.5,19,13.5,'b']],p:[[1,7.5,'c'],[4,7.5,'r'],[15,7.5,'w']],b:[[4.8,8.2]],a:[[5,7.5,10,10,'r']]}},
+ {id:'b8',t:'b',name:'فونينو 3 ضد 3',goal:'قرار في كل هجمة: أي مرمى مفتوح؟ (علاج الانتشار والمراوغة بلا هدف)',int:2,min:[12,20],days:['sun','mon','tue','wed'],
+  size:{mode:'group',n:6,w:32,h:25,extra:'إذا العدد لا يقبل القسمة على 6: لاعب زائد يصير جوكر مع الفريق المستحوذ.'},
+  setup:'مرميان صغيران في كل خط نهاية، بعيدان عن بعض. منطقة تسديد 6 أمتار من كل خط. بدون حراس.',
+  steps:[['المباراة','"كل فريق يهاجم مرميين. الهدف يحسب فقط من منطقة التسديد!"'],['القرار','"إذا مرمى مقفول، روح للثاني!"'],['التبديل','كل 3 دقائق لاعب من كل فريق يطلع يسوي 20 لمسة ويرجع.']],
+  score:'هدف = نقطة. هدف بعد تحويل اللعب للمرمى الثاني = نقطتان.',q:'"ليش اخترت هذا المرمى؟"',
+  sos:['لمستان في منطقة التسديد','الهدف يحسب بعد لمس كل الفريق للكرة','جوكر للفريق المستحوذ'],measure:'كم هدفاً جاء بعد تحويل اللعب؟',
+  d:{w:32,h:25,k:[[6,0,'w'],[6,25,'w'],[26,0,'w'],[26,25,'w']],g:[[32,3,32,6,'w'],[32,19,32,22,'w'],[0,3,0,6,'w'],[0,19,0,22,'w']],p:[[10,8,'r'],[14,17,'r'],[16,12,'r'],[22,8,'w'],[24,17,'w'],[20,13,'w']],b:[[10.8,8.7]],a:[[16,12,21,19,'p']]}},
+ {id:'b9',t:'c',name:'تمرير القدم الضعيفة (تهدئة)',goal:'لمسات هادئة بالقدم الضعيفة في نهاية الحصة',int:1,min:[4,6],days:['sun','mon','tue','wed','thu'],
+  size:{mode:'pairs',dist:10},
+  setup:'أزواج، المسافة بينهما 10 أمتار، كرة لكل زوج.',
+  steps:[['الأساس (2 د)','"استلام موجّه بالقدم الضعيفة، ثم تمريرة بنفس القدم!"'],['التحدي (2 د)','"10 تمريرات بدون خطأ، ثم خطوة للوراء!"']],
+  score:'أبعد زوج يوصل بدون خطأ يفوز.',q:'"وش الفرق اليوم بقدمك الضعيفة عن أول الأسبوع؟"',
+  sos:['لمسة واحدة','تمريرة أرضية فقط','بالمشي بدل الوقوف'],measure:'أبعد مسافة وصلها كل زوج.',
+  d:{w:16,h:8,p:[[2,2,'r'],[13,2,'r'],[2,6,'r'],[13,6,'r']],b:[[2.8,2.6],[12.2,6.6]],a:[[3,2,12,2,'p'],[12,6,3,6,'p']]}},
+ {id:'b10',t:'b',name:'صيّاد الخمس ثواني 4 ضد 4',goal:'ردة الفعل بعد فقدان الكرة (الضغط العكسي)',int:3,min:[10,15],days:['mon','tue'],
+  size:{mode:'group',n:8,w:36,h:24,extra:'الزائدون جوكر للفريق المستحوذ.'},
+  setup:'4 ضد 4، مرمى صغير في كل نهاية. أنت على الجانب تعدّ بصوت عالٍ.',
+  steps:[['المباراة','مباراة عادية.'],['الصيد','كلما خسر فريق الكرة تعدّ: "1… 2… 3… 4… 5!"'],['المكافأة','"استعادة قبل الخمسة بنقطتين، وهدف بعدها مباشرة بثلاث!"']],
+  score:'هدف = نقطة. استعادة خلال 5 ثوانٍ = نقطتان. هدف بعد استعادة = 3.',q:'"مين ضغط أول؟ ومين سكّر خط التمرير؟"',
+  sos:['3 ثوانٍ بدل 5','ملعب أصغر','الفريق الذي خسر الكرة يأخذ جوكر لمدة 5 ثوانٍ'],measure:'عدد الاستعادات خلال 5 ثوانٍ (استخدم ساعة التحوّل).',
+  d:{w:36,h:24,g:[[36,10,36,14,'w'],[0,10,0,14,'w']],p:[[8,6,'r'],[14,18,'r'],[22,8,'r'],[28,16,'r'],[12,12,'w'],[18,10,'w'],[24,14,'w'],[30,10,'w']],b:[[24.8,14.6]],a:[[22,8,23.6,13,'r'],[28,16,25,14.6,'r']]}}
+];
+
+function diagram(d){
+  const svg=document.createElementNS(NS,'svg');const pad=1.5;
+  svg.setAttribute('viewBox',`${-pad} ${-pad} ${d.w+pad*2} ${d.h+pad*2}`);svg.setAttribute('class','kit-svg');svg.setAttribute('aria-hidden','true');
+  const el=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);svg.appendChild(e);return e};
+  const u=Math.max(d.w,d.h)/30;
+  el('rect',{x:-pad,y:-pad,width:d.w+pad*2,height:d.h+pad*2,fill:'#256c44'});
+  el('rect',{x:0,y:0,width:d.w,height:d.h,fill:'none',stroke:'rgba(255,255,255,.55)','stroke-width':.12*u*3,'stroke-dasharray':`${u} ${u*.7}`});
+  const C={r:'#e5383b',b:'#2f7cf0',y:'#f6c916',w:'#f4f7f4',o:'#ff8a3d'};
+  const cone=(x,y,c)=>{const s=.7*u;el('path',{d:`M${x-s} ${y+s*.6} L${x} ${y-s} L${x+s} ${y+s*.6} Z`,fill:C[c]||C.y})};
+  (d.g||[]).forEach(([x1,y1,x2,y2,c])=>{el('line',{x1,y1,x2,y2,stroke:C[c]||C.y,'stroke-width':.3*u,'stroke-opacity':.7});cone(x1,y1,c);cone(x2,y2,c)});
+  (d.k||[]).forEach(([x,y,c])=>cone(x,y,c));
+  (d.a||[]).forEach(([x1,y1,x2,y2,t])=>el('line',{x1,y1,x2,y2,stroke:t==='p'?'#ffb38f':'#fff','stroke-width':.25*u,'stroke-dasharray':t==='p'?'':`${u*.6} ${u*.4}`}));
+  (d.p||[]).forEach(([x,y,t])=>el('circle',{cx:x,cy:y,r:.95*u,fill:t==='r'?'#C8102E':t==='c'?'#111':'#F4F1E8',stroke:t==='c'?'#FFD65A':'#fff','stroke-width':.18*u}));
+  (d.b||[]).forEach(([x,y])=>el('circle',{cx:x,cy:y,r:.45*u,fill:'#fff',stroke:'#111','stroke-width':.12*u}));
+  return svg;
+}
+function sizing(a,N){
+  const s=a.size;
+  if(s.mode==='group'){const g=Math.floor(N/s.n),left=N-g*s.n;
+    if(g<1)return `يحتاج ${s.n} لاعبين على الأقل. مع ${N} لاعبين: صغّر المجموعة أو اختر نشاطاً آخر.`;
+    return `${g} ${g>1?'مجموعات':'مجموعة'} × ${s.n} لاعبين، كل ملعب ${s.w} × ${s.h} م (≈ ${st(s.w)} × ${st(s.h)} خطوة).`+(left?` يبقى ${left}: ${s.left||s.extra||'أضفهم كجوكر.'}`:'')+(s.note?' '+s.note:'')}
+  if(s.mode==='area'){const area=Math.max(N*s.per,s.minSide*s.minSide),side=Math.round(Math.sqrt(area/s.ratio)),L=Math.round(side*s.ratio);
+    return `للجميع (${N} لاعباً): مربع ${L} × ${side} م (≈ ${st(L)} × ${st(side)} خطوة).`+(s.extra?' '+s.extra:'')}
+  if(s.mode==='lines'){const rows=Math.ceil(N/4);return `${rows} صفوف (3–4 لاعبين في كل صف)، المسافة بين الخطين ${s.len} م (≈ ${st(s.len)} خطوة).`}
+  if(s.mode==='stations'){const k=Math.max(1,Math.ceil(N/3));return `${k} محطات (لا يزيد الطابور عن 3)، طول كل محطة حوالي ${s.len} م (≈ ${st(s.len)} خطوة). `+(s.extra||'')}
+  if(s.mode==='pairs'){const p=Math.floor(N/2);return `${p} أزواج على بعد ${s.dist} م (≈ ${st(s.dist)} خطوة).`+(N%2?' اللاعب الزائد يكوّن ثلاثياً.':'')}
+  return '';
+}
+function card(a,N,mins){
+  const c=document.createElement('article');c.className='kit-card';c.dataset.t=a.t;
+  const tag=a.t==='w'?'إحماء بدون كرة':a.t==='c'?'تهدئة':'نشاط بالكرة';
+  c.innerHTML=`<div class="kit-top"><div><span class="kit-tag ${a.t}">${tag}</span><span class="kit-int i${a.int}">${INT[a.int]}</span>${mins?`<span class="kit-min">${mins} د</span>`:''}</div><h3>${esc(a.name)}</h3><p class="kit-goal">${esc(a.goal)}</p></div>`;
+  const body=document.createElement('div');body.className='kit-body';
+  const left=document.createElement('div');left.appendChild(diagram(a.d));
+  const sz=document.createElement('p');sz.className='kit-size';sz.textContent=sizing(a,N);left.appendChild(sz);
+  const days=document.createElement('p');days.className='wc';days.textContent='الأيام المناسبة: '+a.days.map(d=>DAYN[d]).join('، ');left.appendChild(days);
+  body.appendChild(left);
+  const right=document.createElement('div');
+  right.innerHTML=`<p><b>التنظيم:</b> ${esc(a.setup)}</p><ol class="kit-steps">${a.steps.map(([h,t])=>`<li><b>${esc(h)}</b><span>${esc(t)}</span></li>`).join('')}</ol>
+   <p class="kit-row ok"><b>النقاط:</b> ${esc(a.score)}</p><p class="kit-row ask"><b>اسأل:</b> ${esc(a.q)}</p>
+   <p class="kit-row"><b>طوارئ:</b> ${a.sos.map(esc).join(' · ')}</p><p class="kit-row"><b>قِس:</b> ${esc(a.measure)}</p>`;
+  body.appendChild(right);c.appendChild(body);return c;
+}
+/* planner */
+let seed=new Date().getDate();
+function plan(){
+  const day=$('kDay').value,N=Math.max(4,Math.min(30,+$('kN').value||4)),M=+$('kMin').value,max=DAYMAX[day];
+  const ok=a=>a.days.includes(day)&&a.int<=max;
+  const W=BANK.filter(a=>a.t==='w'&&ok(a)),B=BANK.filter(a=>a.t==='b'&&ok(a)&&(!a.size.n||N>=a.size.n)),CD=BANK.find(a=>a.t==='c');
+  const pick=(arr,k)=>arr.length?arr[(k%arr.length+arr.length)%arr.length]:null;
+  const out=$('kPlan');out.innerHTML='';const items=[];
+  let wu=day==='thu'?BANK.find(a=>a.id==='w4'):pick(W.filter(a=>a.id!=='w4'),seed);
+  if(M<=10){items.push([wu,Math.min(M,wu.min[1])])}
+  else{const wm=day==='thu'?7:Math.min(10,Math.max(wu.min[0],Math.round(M*0.45)));items.push([wu,wm]);let rest=M-wm;
+    if(M>=30&&CD){rest-=5}
+    const b1=pick(B,seed);if(b1){const m1=M>=30?Math.min(b1.min[1],Math.round(rest/2)):rest;items.push([b1,m1]);rest-=m1;
+      if(rest>=5){const b2=pick(B.filter(x=>x!==b1),seed+1);if(b2)items.push([b2,rest]),rest=0}}
+    if(M>=30&&CD)items.push([CD,5])}
+  const head=document.createElement('div');head.className='kit-sum';
+  head.innerHTML=`<b>${DAYN[day]} · ${N} لاعباً · ${M} دقيقة</b><div class="tbar">${items.map(([a,m])=>`<i style="flex:${m};background:${a.t==='w'?'var(--gold)':a.t==='c'?'var(--muted)':'var(--red)'}"></i>`).join('')}</div><span>${items.map(([a,m])=>esc(a.name)+' ('+m+' د)').join(' ← ')}</span>`;
+  out.appendChild(head);
+  if(max===1&&day==='thu'){const n=document.createElement('p');n.className='note';n.textContent='الخميس قبل المباراة: كل شي خفيف وقصير. انهِ في الوقت بالضبط.';out.appendChild(n)}
+  items.forEach(([a,m])=>out.appendChild(card(a,N,m)));
+  $('kStep').textContent='خطوتك المحسوبة: '+stepLen().toFixed(2)+' م (غيّرها من Pitch planner)';
+}
+$('kGo').onclick=()=>{plan()};$('kAlt').onclick=()=>{seed++;plan()};
+['kDay','kN','kMin'].forEach(id=>$(id).addEventListener('change',()=>{plan()}));
+/* bank with filter */
+let filt='all';
+const F=[['all','الكل'],['w','إحماء بدون كرة'],['b','أنشطة بالكرة'],['c','تهدئة']];
+function bank(){
+  const fb=$('kFilter');fb.innerHTML='';F.forEach(([k,n])=>{const b=document.createElement('button');b.type='button';b.textContent=n;b.setAttribute('aria-pressed',k===filt);b.onclick=()=>{filt=k;bank()};fb.appendChild(b)});
+  const box=$('kBank');box.innerHTML='';const N=Math.max(4,+$('kN').value||14);
+  BANK.filter(a=>filt==='all'||a.t===filt).forEach(a=>box.appendChild(card(a,N,0)));
+}
+plan();bank();
+$('kN').addEventListener('change',bank);
 })();
 </script>

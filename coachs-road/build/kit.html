@@ -1,0 +1,54 @@
+
+<!-- FIELD KIT (Arabic) -->
+<section class="view kit" id="v-kit" hidden dir="rtl" lang="ar">
+  <div class="sec-head">
+    <span class="eyebrow">جاهز قبل الحصة · افتحه في الملعب</span>
+    <h2>حقيبة الملعب</h2>
+    <p class="lede">مخزونك الجاهز من الإحماءات والأنشطة الخفيفة. اختر اليوم وعدد اللاعبين والوقت، وخذ خطة كاملة بالمقاسات بخطواتك، والكلام الذي تقوله حرفياً. لن تقف في الملعب بدون فكرة مرة أخرى.</p>
+  </div>
+
+  <div class="card kit-stamp">
+    <h4>بصمتك كمدرب · 3 قواعد في كل نشاط</h4>
+    <div class="kit-rules">
+      <div><b>١ · نقاط</b><span>كل نشاط فيه فوز ونقاط. المراهق المشغول بالفوز لا يضحك ولا يتشتت.</span></div>
+      <div><b>٢ · عيون مفتوحة</b><span>في كل نشاط إشارة يلتفت لها اللاعب: أصابع، لون، يد. هذا يعالج ما رأيته في المباراة.</span></div>
+      <div><b>٣ · سؤال لا أمر</b><span>بدل "شوف وراك!" اسأل: "وش شفت قبل ما توصلك الكرة؟"</span></div>
+    </div>
+    <p class="kit-say">جملتك في بداية كل نشاط: <b>"اليوم نلعب بعيون مفتوحة!"</b></p>
+  </div>
+
+  <div class="card">
+    <h4>المخطِّط السريع</h4>
+    <h3>خطتي لهذه الحصة</h3>
+    <form class="form kit-form" onsubmit="return false">
+      <label for="kDay">اليوم<select id="kDay">
+        <option value="sun">الأحد · بعد المباراة بيومين (خفيف)</option>
+        <option value="mon">الإثنين · 4 أيام قبل المباراة</option>
+        <option value="tue">الثلاثاء · 3 أيام قبل المباراة</option>
+        <option value="wed">الأربعاء · يومان قبل المباراة</option>
+        <option value="thu">الخميس · قبل المباراة بيوم (خفيف وقصير)</option>
+      </select></label>
+      <label for="kN">عدد اللاعبين الحاضرين<input id="kN" type="number" min="4" max="30" value="14"></label>
+      <label for="kMin">الوقت المعطى لي<select id="kMin"><option value="10">10 دقائق</option><option value="15" selected>15 دقيقة</option><option value="20">20 دقيقة</option><option value="30">30 دقيقة</option></select></label>
+    </form>
+    <div class="row"><button class="btn primary" type="button" id="kGo">أعطني خطة</button><button class="btn" type="button" id="kAlt">خطة أخرى</button><span class="wc" id="kStep"></span></div>
+    <div id="kPlan" class="kit-plan" aria-live="polite"></div>
+  </div>
+
+  <div class="card">
+    <h4>أزرار الطوارئ · إذا توقف عقلك</h4>
+    <p>لا تخترع نشاطاً جديداً. خذ النشاط الشغّال وغيّر شيئاً واحداً، وأنت تشرح التغيير يكون عندك وقت تفكر.</p>
+    <div class="kit-rules">
+      <div><b>المساحة</b><span>"صغّروا المربع!" · "كبّروه!"</span></div>
+      <div><b>القانون</b><span>"لمسة وحدة!" · "القدم الضعيفة فقط!"</span></div>
+      <div><b>الاتجاه والسرعة</b><span>"نفس الحركة للخلف!" · "أسرع!"</span></div>
+      <div><b>اللاعبون</b><span>"مدافع ثالث يدخل!" · "مع زميل، مين يوصل أول؟"</span></div>
+    </div>
+    <p class="kit-say">جمل تكسب وقتاً: "اشربوا مويه 30 ثانية!" · "مين الفايز؟ كم نقطة؟" · "الجولة الجاية: لمسة وحدة!"</p>
+  </div>
+
+  <div class="sec-head"><span class="eyebrow">المخزون الكامل</span><h2 style="font-size:clamp(24px,4vw,32px)">الإحماءات والأنشطة</h2></div>
+  <div class="fgroup" id="kFilter"></div>
+  <div class="kit-bank" id="kBank"></div>
+  <p class="note"><span class="lbl our">من تصميمنا</span> الأنشطة أصلية، مبنية على أسس المنهج: نموذج RAMP للإحماء، والتعلّم بالقيود، والمسح البصري، وفونينو. جرّبها وعدّلها حتى تصير لك.</p>
+</section>

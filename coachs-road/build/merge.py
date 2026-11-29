@@ -7,6 +7,8 @@ FHTML=open(S+'found.html').read()
 _f=FHTML.rstrip();assert _f.endswith('</div>');FHTML=_f[:-6]+open(S+'found2.html').read()+'  </div>\n'
 FJS2=open(S+'found2.js').read()
 FJS3=open(S+'found3.js').read()
+KITH=open(S+'kit.html').read()
+KITJS=open(S+'kit.js').read()
 FJS=open(S+'found.js').read()
 FUN=open(S+'funino.js').read()
 HAR=open(S+'harbour.js').read()
@@ -240,6 +242,40 @@ table.ft{min-width:620px}.ft input{width:44px;font:inherit;padding:4px;border:1p
 .rae-bar i{display:block;height:12px;background:var(--rule);border-radius:6px;overflow:hidden}.rae-bar i b{display:block;height:100%;background:var(--red)}
 .rae-bar em{font-style:normal;font-family:var(--mono);font-size:11px;color:var(--muted)}
 @media (max-width:760px){.sup-grid{grid-template-columns:minmax(0,1fr)}.rae-months{grid-template-columns:repeat(6,minmax(0,1fr))}}
+
+/* Field kit (Arabic) */
+.kit{font-family:"IBM Plex Sans Arabic",var(--body);font-size:17px}
+.kit h2,.kit h3,.kit h4,.kit b{font-family:"IBM Plex Sans Arabic",var(--display)}
+.kit .eyebrow,.kit .wc{font-family:"IBM Plex Sans Arabic",var(--mono);letter-spacing:0}
+[lang="ar"]{font-family:"IBM Plex Sans Arabic",var(--body)}
+.kit-stamp{border:2px solid var(--red)}
+.kit-rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.kit-rules div{background:var(--paper);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:4px}
+.kit-rules b{color:var(--red)}
+.kit-say{background:var(--gold-soft);border-radius:10px;padding:10px 12px}
+.kit-form{grid-template-columns:repeat(3,minmax(0,1fr))}
+.kit-form input,.kit-form select{font:inherit;padding:10px 12px;border-radius:8px;border:1px solid var(--rule);background:var(--panel);color:var(--ink);width:100%}
+.kit-plan{display:flex;flex-direction:column;gap:14px}
+.kit-sum{display:grid;gap:8px;background:var(--paper);border-radius:12px;padding:12px}
+.kit-bank{display:flex;flex-direction:column;gap:14px}
+.kit-card{background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.kit-card h3{font-size:1.35rem;margin-top:6px}
+.kit-goal{color:var(--muted)}
+.kit-top>div{display:flex;gap:6px;flex-wrap:wrap}
+.kit-tag,.kit-int,.kit-min{font-size:.8rem;font-weight:700;border-radius:999px;padding:2px 10px}
+.kit-tag.w{background:var(--gold-soft);color:#7A5600}.kit-tag.b{background:var(--red-soft);color:var(--red)}.kit-tag.c{background:var(--surface-2);color:var(--muted)}
+:root[data-theme="dark"] .kit-tag.w{color:var(--gold)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .kit-tag.w{color:var(--gold)}}
+.kit-int{border:1px solid var(--rule)}.kit-int.i3{border-color:var(--red);color:var(--red)}
+.kit-min{background:var(--ink);color:var(--paper)}
+.kit-body{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:14px;align-items:start}
+.kit-svg{width:100%;height:auto;border-radius:10px;display:block}
+.kit-size{font-weight:700;margin-top:8px}
+.kit-steps{margin:8px 0;padding-inline-start:1.3em;display:flex;flex-direction:column;gap:6px}
+.kit-steps b{display:block}
+.kit-row{border-radius:8px;padding:6px 10px;background:var(--paper);margin-top:6px}
+.kit-row.ok{background:var(--green-soft)}.kit-row.ask{background:var(--gold-soft)}
+@media (max-width:760px){.kit-body,.kit-form{grid-template-columns:minmax(0,1fr)}}
 /* Body shape in the 4 moments */
 .bshape{margin-top:44px;display:grid;gap:14px}
 .bs-tabs{display:flex;gap:6px;flex-wrap:wrap}
@@ -387,7 +423,14 @@ x=x.replace('<b>Fix a problem</b><span>What you saw in the game, why it happens,
 
 h=one(h,'<div class="xladder" id="xladder" role="tablist" aria-label="Exam levels"></div>','<div class="xladder" id="xladder" role="tablist" aria-label="Exam levels"></div>\n  <p class="note">Also in the Exam room: <a href="#mexam"><b>Method exam: our 7 foundations</b></a>. 14 questions and 2 written tasks, open to everyone, no level needed.</p>')
 fonts=cr_head_links  # title + meta + CR fonts
-doc=fonts+c+'\n'+appbar+x+'\n'+h+'\n'+s+'\n<script>\n'+j+'</script>\n<script>\n'+BS+'</script>\n<script>\n'+FJS+'</script>\n<script>\n'+FJS2+'</script>\n<script>\n'+FJS3+'</script>\n'
+
+# ---- Field kit (Arabic) ----
+_i=h.rindex('</div>');h=h[:_i]+KITH+h[_i:]
+j=one(j,'const VIEWS=["course","license","exam","method","drills","fix","session","space"];','const VIEWS=["course","kit","license","exam","method","drills","fix","session","space"];')
+appbar=appbar.replace('<a href="#course">Course</a>','<a href="#course">Course</a>\n      <a href="#kit" lang="ar">حقيبة الملعب</a>')
+x=x.replace('<div class="tools">','<div class="tools">\n      <a href="#kit" lang="ar" dir="rtl"><small>جاهز قبل الحصة</small><b>حقيبة الملعب</b><span>إحماءات وأنشطة خفيفة بخطة جاهزة حسب اليوم وعدد اللاعبين والوقت.</span></a>',1)
+fonts=fonts.replace('family=JetBrains+Mono','family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=JetBrains+Mono')
+doc=fonts+c+'\n'+appbar+x+'\n'+h+'\n'+s+'\n<script>\n'+j+'</script>\n<script>\n'+BS+'</script>\n<script>\n'+FJS+'</script>\n<script>\n'+FJS2+'</script>\n<script>\n'+FJS3+'</script>\n<script>\n'+KITJS+'</script>\n'
 doc=doc.replace("<title>The Coach's Road</title>","<title>The Coach's Road</title>")
 open('/home/user/Clausde/coachs-road/index.html','w').write(doc)
 print(len(doc))
