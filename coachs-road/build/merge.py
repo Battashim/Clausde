@@ -4,6 +4,8 @@ CR=open('/root/.claude/projects/-home-user-Clausde/2d228f61-562f-5a74-9a4c-5c84e
 PC=open('/home/user/Clausde/pitchcraft/index.html').read()
 BS=open(S+'bs2.js').read()
 FHTML=open(S+'found.html').read()
+_f=FHTML.rstrip();assert _f.endswith('</div>');FHTML=_f[:-6]+open(S+'found2.html').read()+'  </div>\n'
+FJS2=open(S+'found2.js').read()
 FJS=open(S+'found.js').read()
 FUN=open(S+'funino.js').read()
 HAR=open(S+'harbour.js').read()
@@ -98,10 +100,10 @@ j=j.replace('var(--line)','var(--rule)')
 j=re.sub(r'(font-family:var\(--font-display\)[^"]*?);text-transform:uppercase',r'\1',j)
 j=j.replace('text-transform:uppercase;letter-spacing:.03em','')
 j=one(j,'const VIEWS=["home","license","exam","method","drills","fix","session","space"];\nlet curView="home";','const VIEWS=["course","license","exam","method","drills","fix","session","space"];\nlet curView="course";')
-j=one(j,'let h=location.hash.slice(1)||"home", view=h, arg=null;','let h=location.hash.slice(1)||"course", view=h, arg=null;\n  if(/^level-\\d+$/.test(h)||h==="top"){view="course";arg=h}\n  if(h==="measure")view="space";\n  {const t=document.getElementById(h);if(t&&document.getElementById("v-course").contains(t)&&h!=="v-course"){view="course";arg=h}}')
+j=one(j,'let h=location.hash.slice(1)||"home", view=h, arg=null;','let h=location.hash.slice(1)||"course", view=h, arg=null;\n  if(/^level-\\d+$/.test(h)||h==="top"){view="course";arg=h}\n  if(h==="measure")view="space";\n  {const t=/^[A-Za-z][\\w-]*$/.test(h)&&document.getElementById(h);const sec=t&&t.closest("[id^=v-]");if(t&&sec&&sec!==t&&!VIEWS.includes(h)){view=sec.id.slice(2);arg=h}}')
 j=one(j,'if(!VIEWS.includes(view))view="home";','if(!VIEWS.includes(view))view="course";')
 j=one(j,'VIEWS.forEach(v=>$("#v-"+v).hidden=v!==view);','VIEWS.forEach(v=>$("#v-"+v).hidden=v!==view);$("#tools").hidden=view==="course";')
-j=one(j,'document.querySelectorAll(".tabs a").forEach(a=>a.setAttribute("aria-current",a.getAttribute("href")==="#"+view?"page":"false"));','document.querySelectorAll(".appbar a").forEach(a=>a.setAttribute("aria-current",a.getAttribute("href")==="#"+view?"page":"false"));\n  if(view==="course"&&arg){const t=document.getElementById(arg==="top"?"v-course":arg);if(t)requestAnimationFrame(()=>t.scrollIntoView());}')
+j=one(j,'document.querySelectorAll(".tabs a").forEach(a=>a.setAttribute("aria-current",a.getAttribute("href")==="#"+view?"page":"false"));','document.querySelectorAll(".appbar a").forEach(a=>a.setAttribute("aria-current",a.getAttribute("href")==="#"+view?"page":"false"));\n  if(arg&&(view==="course"||view==="method"||view==="fix"||view==="space")){const t=document.getElementById(arg==="top"?"v-course":arg);if(t)requestAnimationFrame(()=>t.scrollIntoView());}')
 # planner: full-pitch picture + comparison (from Coach's Road)
 j=one(j,'  startWalker(g.L,g.W);\n}','''  startWalker(g.L,g.W);
   drawAreaOnPitch(g.L,g.W,players);
@@ -215,6 +217,28 @@ table.ft{min-width:620px}.ft input{width:44px;font:inherit;padding:4px;border:1p
 .inv-row b{display:block}.inv-row small{color:var(--muted);display:block}
 .inv-row select{font:inherit;font-size:.85rem;padding:6px;border-radius:8px;border:1px solid var(--rule);background:var(--panel);color:var(--ink)}
 @media (max-width:760px){.inv-form{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.inv-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+
+/* Foundations 4-7 */
+.sup-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.sup-grid figure{margin:0;display:flex;flex-direction:column;gap:6px;min-width:0}
+.sup-grid svg{width:100%;height:auto;border-radius:8px;display:block}
+.sup-grid figcaption{font-size:.92rem}.sup-grid figcaption b{display:block;font-family:var(--display)}
+.tc{display:grid;gap:10px}
+.tc-face{display:flex;align-items:baseline;gap:12px;background:var(--ink);color:var(--paper);border-radius:14px;padding:12px 18px}
+.tc-face span{font-family:var(--display);font-weight:800;font-size:3.4rem;line-height:1;font-variant-numeric:tabular-nums}
+.tc-face small{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.tc-face[data-state="hot"] span{color:#FF8A8A}.tc-face[data-state="ok"]{background:var(--green)}.tc-face[data-state="bad"]{background:var(--red)}
+.tc-btns{display:flex;flex-wrap:wrap;gap:8px}
+.rae-months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px}
+.rae-m{border:1px solid var(--rule);background:var(--paper);border-radius:10px;padding:6px 2px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
+.rae-m small{font-family:var(--mono);font-size:10px;color:var(--muted)}.rae-m b{font-family:var(--display);font-size:1.2rem}
+.rae-m:hover{border-color:var(--red)}
+.rae-out{display:grid;gap:8px}
+.rae-bars{display:grid;gap:6px}
+.rae-bar{display:grid;grid-template-columns:70px minmax(0,1fr) 70px;gap:8px;align-items:center;font-size:.85rem}
+.rae-bar i{display:block;height:12px;background:var(--rule);border-radius:6px;overflow:hidden}.rae-bar i b{display:block;height:100%;background:var(--red)}
+.rae-bar em{font-style:normal;font-family:var(--mono);font-size:11px;color:var(--muted)}
+@media (max-width:760px){.sup-grid{grid-template-columns:minmax(0,1fr)}.rae-months{grid-template-columns:repeat(6,minmax(0,1fr))}}
 /* Body shape in the 4 moments */
 .bshape{margin-top:44px;display:grid;gap:14px}
 .bs-tabs{display:flex;gap:6px;flex-wrap:wrap}
@@ -360,7 +384,7 @@ x=x.replace('<small>22 animated drills</small>','<small>23 animated drills</smal
 h=h.replace('22 animated drills','23 animated drills')
 x=x.replace('<b>Fix a problem</b><span>What you saw in the game, why it happens, and what fixes it.</span>','<b>Fix a problem</b><span>Describe what you saw and Claude invents a drill, or pick a known problem.</span>')
 fonts=cr_head_links  # title + meta + CR fonts
-doc=fonts+c+'\n'+appbar+x+'\n'+h+'\n'+s+'\n<script>\n'+j+'</script>\n<script>\n'+BS+'</script>\n<script>\n'+FJS+'</script>\n'
+doc=fonts+c+'\n'+appbar+x+'\n'+h+'\n'+s+'\n<script>\n'+j+'</script>\n<script>\n'+BS+'</script>\n<script>\n'+FJS+'</script>\n<script>\n'+FJS2+'</script>\n'
 doc=doc.replace("<title>The Coach's Road</title>","<title>The Coach's Road</title>")
 open('/home/user/Clausde/coachs-road/index.html','w').write(doc)
 print(len(doc))

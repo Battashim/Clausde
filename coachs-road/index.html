@@ -554,6 +554,28 @@ table.ft{min-width:620px}.ft input{width:44px;font:inherit;padding:4px;border:1p
 .inv-row b{display:block}.inv-row small{color:var(--muted);display:block}
 .inv-row select{font:inherit;font-size:.85rem;padding:6px;border-radius:8px;border:1px solid var(--rule);background:var(--panel);color:var(--ink)}
 @media (max-width:760px){.inv-form{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.inv-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+
+/* Foundations 4-7 */
+.sup-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.sup-grid figure{margin:0;display:flex;flex-direction:column;gap:6px;min-width:0}
+.sup-grid svg{width:100%;height:auto;border-radius:8px;display:block}
+.sup-grid figcaption{font-size:.92rem}.sup-grid figcaption b{display:block;font-family:var(--display)}
+.tc{display:grid;gap:10px}
+.tc-face{display:flex;align-items:baseline;gap:12px;background:var(--ink);color:var(--paper);border-radius:14px;padding:12px 18px}
+.tc-face span{font-family:var(--display);font-weight:800;font-size:3.4rem;line-height:1;font-variant-numeric:tabular-nums}
+.tc-face small{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.tc-face[data-state="hot"] span{color:#FF8A8A}.tc-face[data-state="ok"]{background:var(--green)}.tc-face[data-state="bad"]{background:var(--red)}
+.tc-btns{display:flex;flex-wrap:wrap;gap:8px}
+.rae-months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px}
+.rae-m{border:1px solid var(--rule);background:var(--paper);border-radius:10px;padding:6px 2px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
+.rae-m small{font-family:var(--mono);font-size:10px;color:var(--muted)}.rae-m b{font-family:var(--display);font-size:1.2rem}
+.rae-m:hover{border-color:var(--red)}
+.rae-out{display:grid;gap:8px}
+.rae-bars{display:grid;gap:6px}
+.rae-bar{display:grid;grid-template-columns:70px minmax(0,1fr) 70px;gap:8px;align-items:center;font-size:.85rem}
+.rae-bar i{display:block;height:12px;background:var(--rule);border-radius:6px;overflow:hidden}.rae-bar i b{display:block;height:100%;background:var(--red)}
+.rae-bar em{font-style:normal;font-family:var(--mono);font-size:11px;color:var(--muted)}
+@media (max-width:760px){.sup-grid{grid-template-columns:minmax(0,1fr)}.rae-months{grid-template-columns:repeat(6,minmax(0,1fr))}}
 /* Body shape in the 4 moments */
 .bshape{margin-top:44px;display:grid;gap:14px}
 .bs-tabs{display:flex;gap:6px;flex-wrap:wrap}
@@ -1290,6 +1312,81 @@ table.ft{min-width:620px}.ft input{width:44px;font:inherit;padding:4px;border:1p
       <p id="ftOut" style="font-weight:700"></p>
       <div class="links"><a href="#drill-rondo">Train it: Scan &amp; Strike Rondo →</a><a href="#drill-halfturn">Half-Turn Highway →</a><a href="#drill-pocket">Pocket Hunter →</a><a href="#bodyshape">How to stand when you scan (Level 1) →</a></div>
       <p class="src">Sources: <a href="https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2020.553813/text" target="_blank" rel="noopener">Jordet et al. 2020, Frontiers in Psychology</a> · <a href="https://www.skysports.com/football/news/11096/11119387/what-gave-xavi-hernandez-and-andrea-pirlo-an-edge-on-the-rest-the-secret-to-his-vision" target="_blank" rel="noopener">Sky Sports: Jordet on scanning (Lampard, Gerrard figures)</a> · <a href="https://www.skysports.com/football/news/12341305/kevin-de-bruyne-is-a-master-at-scanning-geir-jordet-on-the-science-behind-the-importance-of-vision-and-perception-in-football" target="_blank" rel="noopener">Sky Sports: Jordet on De Bruyne</a></p>
+    </div>
+  
+    <!-- 4 · POSITIONAL PLAY -->
+    <div class="card fnd-card" id="positional">
+      <div class="fnd-head"><span class="fnd-n">4</span><div><h4>Foundation 4 · Our identity with the ball</h4><h3>Spanish positional play</h3></div></div>
+      <p><span class="lbl gen">Football principle</span> <b>Juego de posición</b> is a way of attacking: players stand in places that create an advantage, so the ball can always reach a free player. It grew from Johan Cruyff's Barcelona and was taken to the top of the modern game by his student Pep Guardiola. It is about the team <i>with</i> the ball; teams that use it usually add an instant counter-press when they lose it.</p>
+      <p><span class="lbl gen">Football principle</span> The framework of three kinds of advantage is credited to Paco Seirul·lo, a long-time Barcelona methodologist:</p>
+      <div class="sup-grid">
+        <figure><svg viewBox="0 0 120 80" role="img" aria-label="Numerical superiority: three attackers against two defenders"><rect width="120" height="80" rx="6" fill="var(--pitch)"/><rect x="30" y="18" width="60" height="44" fill="rgba(255,214,90,.18)" stroke="#FFD65A" stroke-dasharray="3 2"/><circle cx="42" cy="30" r="5" fill="#C8102E" stroke="#fff"/><circle cx="42" cy="52" r="5" fill="#C8102E" stroke="#fff"/><circle cx="78" cy="40" r="5" fill="#C8102E" stroke="#fff"/><circle cx="60" cy="34" r="5" fill="#F4F1E8" stroke="#1C2A44"/><circle cx="62" cy="48" r="5" fill="#F4F1E8" stroke="#1C2A44"/><circle cx="46" cy="32" r="2" fill="#fff" stroke="#111"/><text x="60" y="74" text-anchor="middle" font-size="8" fill="#fff" font-family="JetBrains Mono, monospace">3 v 2</text></svg>
+          <figcaption><b>Numerical</b> More of us than them near the ball. Example: the keeper or a fullback joins the build-up to make 3 v 2.</figcaption></figure>
+        <figure><svg viewBox="0 0 120 80" role="img" aria-label="Positional superiority: a player receiving between the opponent's lines"><rect width="120" height="80" rx="6" fill="var(--pitch)"/><line x1="48" y1="8" x2="48" y2="72" stroke="rgba(255,255,255,.5)" stroke-dasharray="3 2"/><line x1="82" y1="8" x2="82" y2="72" stroke="rgba(255,255,255,.5)" stroke-dasharray="3 2"/><rect x="52" y="24" width="26" height="32" fill="rgba(255,214,90,.2)" stroke="#FFD65A" stroke-dasharray="3 2"/><circle cx="48" cy="22" r="5" fill="#F4F1E8" stroke="#1C2A44"/><circle cx="48" cy="58" r="5" fill="#F4F1E8" stroke="#1C2A44"/><circle cx="82" cy="28" r="5" fill="#F4F1E8" stroke="#1C2A44"/><circle cx="82" cy="52" r="5" fill="#F4F1E8" stroke="#1C2A44"/><circle cx="65" cy="40" r="5" fill="#C8102E" stroke="#fff"/><circle cx="22" cy="40" r="5" fill="#C8102E" stroke="#fff"/><line x1="27" y1="40" x2="58" y2="40" stroke="#fff" stroke-width="1.5"/><text x="65" y="74" text-anchor="middle" font-size="8" fill="#fff" font-family="JetBrains Mono, monospace">BETWEEN LINES</text></svg>
+          <figcaption><b>Positional</b> In a better place: between or behind their lines, where there is time to turn.</figcaption></figure>
+        <figure><svg viewBox="0 0 120 80" role="img" aria-label="Qualitative superiority: a fast winger isolated one against one"><rect width="120" height="80" rx="6" fill="var(--pitch)"/><rect x="20" y="4" width="90" height="20" fill="rgba(255,214,90,.18)" stroke="#FFD65A" stroke-dasharray="3 2"/><circle cx="44" cy="14" r="5" fill="#C8102E" stroke="#fff"/><circle cx="74" cy="14" r="5" fill="#F4F1E8" stroke="#1C2A44"/><path d="M50 14 L98 14" stroke="#fff" stroke-dasharray="3 2" stroke-width="1.3"/><circle cx="60" cy="50" r="5" fill="#F4F1E8" stroke="#1C2A44"/><circle cx="76" cy="58" r="5" fill="#F4F1E8" stroke="#1C2A44"/><text x="60" y="74" text-anchor="middle" font-size="8" fill="#fff" font-family="JetBrains Mono, monospace">BEST 1 v 1</text></svg>
+          <figcaption><b>Qualitative</b> A better player isolated against one defender: your best dribbler alone on the wing.</figcaption></figure>
+      </div>
+      <p class="note"><span class="lbl our">Our design</span> How we teach it: rondos in every session, then positional games with zones, then the same ideas in a real game. Players learn three questions: <b>Who is free? Where is the space? Can the third man get it?</b></p>
+      <div class="links"><a href="#level-2">Level 2: play with the ball →</a><a href="#fabregas-file">The Fàbregas file →</a><a href="#drill-zones">Three-Zone Overload →</a><a href="#drill-pocket">Pocket Hunter →</a><a href="#drill-thirdman">Third-Man Triangle →</a><a href="#drill-invbox">Inverted Fullback Box →</a></div>
+      <p class="src">Sources: <a href="https://learning.coachesvoice.com/cv/positional-play-football-tactics-explained-guardiola-cruyff-manchester-city/" target="_blank" rel="noopener">Coaches' Voice: positional play explained</a> · <a href="https://spielverlagerung.com/2014/12/25/juego-de-posicion-under-pep-guardiola/" target="_blank" rel="noopener">Spielverlagerung: juego de posición under Guardiola</a> · <a href="https://breakingthelines.com/tactical-analysis/conceptualising-superiorities-in-football" target="_blank" rel="noopener">Breaking the Lines: the superiorities</a></p>
+    </div>
+
+    <!-- 5 · TRANSITIONS -->
+    <div class="card fnd-card" id="transitions">
+      <div class="fnd-head"><span class="fnd-n">5</span><div><h4>Foundation 5 · Our heart: speed and intensity</h4><h3>German transition football</h3></div></div>
+      <ul>
+        <li><span class="lbl gen">Football principle</span> <b>Gegenpressing</b> (counter-pressing): after losing the ball, the team attacks it immediately instead of falling back, because the opponent is still disorganised. Made famous by Ralf Rangnick and Jürgen Klopp.</li>
+        <li><span class="lbl res">Reported</span> Rangnick's teams trained with a <b>countdown clock</b>: win the ball back within <b>8 seconds</b>, and after winning it, take a shot within <b>10 seconds</b>. Reports differ on which of his clubs started it.</li>
+        <li><span class="lbl gen">Why it matters for us</span> European football is fast every minute. Training transitions on purpose builds the intensity our players will face.</li>
+        <li><span class="lbl our">Our design</span> For young players we use a simpler <b>5-second</b> rule in our drills, counted out loud by the coach.</li>
+      </ul>
+      <h4 style="margin-top:6px">Transition clock · use it on the touchline <span class="lbl our">Our design</span></h4>
+      <div class="tc">
+        <div class="tc-face"><span id="tcTime">0.0</span><small id="tcMode">Ready</small></div>
+        <div class="tc-btns">
+          <button class="btn primary" type="button" id="tcLost">We lost it · 8 s to win it back</button>
+          <button class="btn" type="button" id="tcWon">We won it · 10 s to shoot</button>
+          <button class="btn" type="button" id="tcHit" disabled>Done in time ✓</button>
+        </div>
+        <div class="dfacts" id="tcStats"></div>
+        <button class="btn" type="button" id="tcReset" style="justify-self:start">Reset session</button>
+      </div>
+      <div class="links"><a href="#drill-hunt">Five-Second Hunt →</a><a href="#drill-recover">Recover &amp; Cover →</a><a href="#level-3">Level 3: play without the ball →</a></div>
+      <p class="src">Sources: <a href="https://www.bundesliga.com/en/bundesliga/news/ralf-rangnick-austria-e-bike-world-cup-qualifying-33949" target="_blank" rel="noopener">Bundesliga.com on Rangnick's training clock</a> · <a href="https://www.fourfourtwo.com/features/football-tactics-gegenpressing" target="_blank" rel="noopener">FourFourTwo: gegenpressing explained</a></p>
+    </div>
+
+    <!-- 6 · FUTSAL -->
+    <div class="card fnd-card" id="futsal">
+      <div class="fnd-head"><span class="fnd-n">6</span><div><h4>Foundation 6 · For Oman's climate</h4><h3>Futsal for skill and quick decisions</h3></div></div>
+      <ul>
+        <li><span class="lbl res">Research</span> Oppici and colleagues (2018) found that practising passing with a <b>futsal ball</b> transferred positively to the normal football, and suggested coaches use it to speed up learning, especially for beginners.</li>
+        <li><span class="lbl res">Research</span> A study of 11–12-year-olds found passing improved with futsal-ball training, but dribbling did not improve more than normal training. A preliminary study of U13 players counted more technical actions in futsal than in football.</li>
+        <li><span class="lbl res">Honest note</span> Researchers say more studies in real club settings are still needed. Futsal helps, but it does not replace football.</li>
+        <li><span class="lbl gen">Football principle</span> The futsal ball is smaller and bounces less, so it stays closer to the foot. Small spaces force fast decisions.</li>
+      </ul>
+      <p class="note"><span class="lbl our">Our design</span> <b>Oman summer plan:</b> in the hottest months move 2 sessions a week indoors to futsal. Each session: 15 min futsal-ball mastery, 20 min futsal rondos (4 v 2), 25 min futsal game 4 v 4 with a rule from the Constraint lab. Same lessons, no heat risk.</p>
+      <div class="links"><a href="#cla">Constraint lab →</a><a href="#level-6">Level 6: the heat lever →</a></div>
+      <p class="src">Sources: <a href="https://uefaacademy.com/wp-content/uploads/sites/2/2019/06/20160512_UEFA-RGP_Luca-Oppici_Final-report.pdf" target="_blank" rel="noopener">Oppici, UEFA research report: transfer of skills from futsal to football</a> · <a href="https://openaccess.marmara.edu.tr/entities/publication/3cd4ad63-6bd8-4474-adfa-d5b67ed46df6/full" target="_blank" rel="noopener">Futsal-ball training in youth players (Marmara)</a> · <a href="https://knowledge.lancashire.ac.uk/id/eprint/59363/1/59363%20Viveiros%20et%20al.%20VOR.pdf" target="_blank" rel="noopener">Viveiros et al.: technical actions in futsal vs football (U13)</a> · <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6058214/" target="_blank" rel="noopener">Commentary: more research needed</a></p>
+    </div>
+
+    <!-- 7 · PLAYER DEVELOPMENT -->
+    <div class="card fnd-card" id="development">
+      <div class="fnd-head"><span class="fnd-n">7</span><div><h4>Foundation 7 · The player as a person</h4><h3>Player development science</h3></div></div>
+      <ul>
+        <li><span class="lbl res">Federation</span> The English FA's <b>Four Corner Model</b>: every player develops in four corners, <b>technical/tactical, physical, psychological and social</b>, and no corner works on its own. A player can have great technique but weak decisions, or be strong physically but shy in the group.</li>
+        <li><span class="lbl res">Research</span> <b>Relative age effect:</b> in youth football, players born early in the selection year are picked more often, because they are older and more mature, not more talented.</li>
+        <li><span class="lbl res">Research</span> A study of 472 academy boys found <b>physical maturity</b> was even more strongly linked to selection than birth month.</li>
+        <li><span class="lbl res">Research</span> At one English professional club, younger-born players were <b>over-represented</b> among those who made it to the first team (the "underdog" idea): late-born players who survive often become very good.</li>
+        <li><span class="lbl res">Research</span> <b>Bio-banding</b> groups players by maturity instead of age for some sessions. Studies support it but note it takes planning to run well.</li>
+      </ul>
+      <h4 style="margin-top:6px">Birth-month checker · is your squad fair? <span class="lbl our">Our design</span></h4>
+      <p class="wc">Tap a month once for each player born in it. Most age groups in Asia use the calendar year (January to December).</p>
+      <div class="rae-months" id="raeMonths"></div>
+      <div class="rae-out" id="raeOut"></div>
+      <button class="btn" type="button" id="raeReset" style="justify-self:start">Clear</button>
+      <div class="links"><a href="#level-6">Level 6: grow Omani players →</a></div>
+      <p class="src">Sources: <a href="https://www.thefa.com/learning/coaching/the-fas-4-corner-model" target="_blank" rel="noopener">The FA: the 4 Corner Model</a> · <a href="https://eprints.leedsbeckett.ac.uk/id/eprint/9001/7/RelativeAgeAndMaturationSelectionBiasesInAcademyFootballAM-HILL.pdf" target="_blank" rel="noopener">Hill, Scott, Malina, McGee &amp; Cumming 2020: relative age and maturation biases</a> · <a href="https://e-space.mmu.ac.uk/631652/8/skeletal%20maturation%20status%20%28aam%29.pdf" target="_blank" rel="noopener">Johnson et al.: maturation and academy selection</a> · <a href="https://e-space.mmu.ac.uk/633294/8/AK%20-%20RAE%20Underdog%20Hypothesis.pdf" target="_blank" rel="noopener">Kelly et al.: the underdog hypothesis</a></p>
     </div>
   </div>
 
@@ -3337,7 +3434,7 @@ function route(){
   let h=location.hash.slice(1)||"course", view=h, arg=null;
   if(/^level-\d+$/.test(h)||h==="top"){view="course";arg=h}
   if(h==="measure")view="space";
-  {const t=document.getElementById(h);if(t&&document.getElementById("v-course").contains(t)&&h!=="v-course"){view="course";arg=h}}
+  {const t=/^[A-Za-z][\w-]*$/.test(h)&&document.getElementById(h);const sec=t&&t.closest("[id^=v-]");if(t&&sec&&sec!==t&&!VIEWS.includes(h)){view=sec.id.slice(2);arg=h}}
   if(h.startsWith("drill-")){view="drills";arg=h.slice(6)}
   if(h.startsWith("fix-")){view="fix";arg=h.slice(4)}
   if(h.startsWith("exam-")){view="exam";arg=h.slice(5)}
@@ -3345,7 +3442,7 @@ function route(){
   curView=view;
   VIEWS.forEach(v=>$("#v-"+v).hidden=v!==view);$("#tools").hidden=view==="course";
   document.querySelectorAll(".appbar a").forEach(a=>a.setAttribute("aria-current",a.getAttribute("href")==="#"+view?"page":"false"));
-  if(view==="course"&&arg){const t=document.getElementById(arg==="top"?"v-course":arg);if(t)requestAnimationFrame(()=>t.scrollIntoView());}
+  if(arg&&(view==="course"||view==="method"||view==="fix"||view==="space")){const t=document.getElementById(arg==="top"?"v-course":arg);if(t)requestAnimationFrame(()=>t.scrollIntoView());}
   if(view==="drills"){if(arg&&D[arg]&&fPos!=="all"&&!D[arg].pos.includes(fPos)){fPos="all";renderFilters()}renderList();showDrill(arg||curDrill||DRILLS[0].id,!!arg)}
   if(view==="fix"){if(arg&&P[arg])curProb=arg;renderFix()}
   if(view==="session")renderSession();
@@ -3793,5 +3890,67 @@ function avg(){const a=mean(ft.w1),b=mean(ft.w4);
   $('ftAvg-w1').textContent=a==null?'–':a.toFixed(1);$('ftAvg-w4').textContent=b==null?'–':b.toFixed(1);
   $('ftOut').textContent=a!=null&&b!=null?(b>a?`Improved: ${a.toFixed(1)} → ${b.toFixed(1)} scans per reception (+${Math.round((b-a)/Math.max(a,.1)*100)}%).`:`No improvement yet (${a.toFixed(1)} → ${b.toFixed(1)}). Use more scanning constraints in training.`):'Fill in both weeks to see the change.';}
 buildFt();
+})();
+</script>
+<script>
+/* ---------- Foundations 5 & 7: transition clock, birth-month checker ---------- */
+(function(){
+const $=id=>document.getElementById(id);
+if(!$('tcLost')) return;
+const store={get(k,d){try{const v=localStorage.getItem('fnd:'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('fnd:'+k,JSON.stringify(v))}catch(e){}}};
+
+/* Transition clock: lost → 8 s to win it back; won → 10 s to shoot */
+const st=store.get('tc',{lostIn:0,lostAll:0,wonIn:0,wonAll:0});
+let mode=null,start=0,raf=0;
+const LIMIT={lost:8,won:10};
+function stats(){
+  const p=(a,b)=>b?Math.round(a/b*100)+'%':'–';
+  $('tcStats').innerHTML='';
+  [['Won back in 8 s',st.lostIn+' / '+st.lostAll],['Success',p(st.lostIn,st.lostAll)],['Shot in 10 s',st.wonIn+' / '+st.wonAll],['Success',p(st.wonIn,st.wonAll)]].forEach(([k,v])=>{const d=document.createElement('div');const s=document.createElement('small');s.textContent=k;const b=document.createElement('b');b.textContent=v;d.appendChild(s);d.appendChild(b);$('tcStats').appendChild(d)});
+}
+function setFace(t,label,state){$('tcTime').textContent=t;$('tcMode').textContent=label;$('tcTime').parentElement.dataset.state=state||''}
+function begin(m){
+  if(mode)finish(false);
+  mode=m;start=performance.now();$('tcHit').disabled=false;
+  $('tcHit').textContent=m==='lost'?'Won it back ✓':'Shot taken ✓';
+  const loop=now=>{if(!mode)return;const left=LIMIT[mode]-(now-start)/1000;
+    if(left<=0){finish(false);return}
+    setFace(left.toFixed(1),mode==='lost'?'Win it back!':'Shoot!',left<3?'hot':'run');raf=requestAnimationFrame(loop)};
+  raf=requestAnimationFrame(loop);
+}
+function finish(ok){
+  if(!mode)return;cancelAnimationFrame(raf);
+  if(mode==='lost'){st.lostAll++;if(ok)st.lostIn++}else{st.wonAll++;if(ok)st.wonIn++}
+  setFace(ok?'✓':'✗',ok?'In time':'Too slow',ok?'ok':'bad');
+  mode=null;$('tcHit').disabled=true;store.set('tc',st);stats();
+}
+$('tcLost').onclick=()=>begin('lost');$('tcWon').onclick=()=>begin('won');$('tcHit').onclick=()=>finish(true);
+$('tcReset').onclick=()=>{if(mode){cancelAnimationFrame(raf);mode=null}Object.assign(st,{lostIn:0,lostAll:0,wonIn:0,wonAll:0});store.set('tc',st);setFace('0.0','Ready');$('tcHit').disabled=true;stats()};
+setFace('0.0','Ready');stats();
+
+/* Birth-month checker */
+const MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const counts=store.get('rae',Array(12).fill(0));
+const box=$('raeMonths');
+MONTHS.forEach((m,i)=>{const b=document.createElement('button');b.type='button';b.className='rae-m';b.setAttribute('aria-label',m+': add a player');
+  b.innerHTML=`<small>${m}</small><b>${counts[i]}</b>`;b.onclick=()=>{counts[i]++;store.set('rae',counts);draw()};box.appendChild(b)});
+function draw(){
+  [...box.children].forEach((b,i)=>b.querySelector('b').textContent=counts[i]);
+  const q=[0,1,2,3].map(k=>counts.slice(k*3,k*3+3).reduce((a,c)=>a+c,0)),total=q.reduce((a,c)=>a+c,0);
+  const out=$('raeOut');out.innerHTML='';
+  const bars=document.createElement('div');bars.className='rae-bars';
+  ['Jan–Mar','Apr–Jun','Jul–Sep','Oct–Dec'].forEach((n,k)=>{const pct=total?Math.round(q[k]/total*100):0;const r=document.createElement('div');r.className='rae-bar';
+    r.innerHTML=`<span>${n}</span><i><b style="width:${pct}%"></b></i><em>${q[k]} · ${pct}%</em>`;bars.appendChild(r)});
+  out.appendChild(bars);
+  const p=document.createElement('p');p.style.fontWeight='700';
+  if(total<8)p.textContent=total?`${total} players added. Add the whole squad (at least 8) for a fair picture.`:'Add your squad to see the picture.';
+  else{const first=q[0]/total,last=q[3]/total;
+    p.textContent=first>=.35&&first>last*1.8?`Strong relative age effect: ${Math.round(first*100)}% born in Jan–Mar, only ${Math.round(last*100)}% in Oct–Dec. You may be missing talented late-born players. Look again at your trials and consider bio-banding some sessions.`:
+      first>last*1.3?`Some relative age effect: more early-born players than late-born. Watch it at your next selection.`:
+      `Balanced squad across the year. Well done: you are judging skill, not birthdays.`;}
+  out.appendChild(p);
+}
+$('raeReset').onclick=()=>{counts.fill(0);store.set('rae',counts);draw()};
+draw();
 })();
 </script>
